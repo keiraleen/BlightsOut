@@ -1,0 +1,998 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLIGHTS OUT | NU Dasma Robotics Concept Dashboard</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d15e54552f864ea3===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B1026',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#CBD5E1',
+        'surface-container-low': '#101736',
+        'surface-container': '#141D42',
+        'surface-container-high': '#1B2654',
+        'primary': '#FFD200',
+        'on-primary': '#0B1026',
+        'secondary': '#283276',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#1F296D',
+        'on-secondary-container': '#DFE0FF',
+        'outline': '#94A3B8',
+        'outline-variant': '#283276',
+        'outline-active': '#3F4DA8',
+        'healthy': '#4ADE80',
+        'on-healthy': '#0B1026',
+        'blight': '#FB923C',
+        'on-blight': '#0B1026',
+        'severe': '#EF4444',
+        'on-severe': '#0B1026',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'panel-expand': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'panel-expand': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-expand': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;family=Geist:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 650ms cubic-bezier(0.2, 0, 0, 1), transform 650ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .js .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .js .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+    .img-slot img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .img-slot.frameless img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .img-slot.empty img {
+      opacity: 0;
+    }
+    .img-slot.frameless.empty img {
+      display: none;
+    }
+    .how-radial {
+      background: radial-gradient(ellipse 68% 68% at 50% 50%, rgba(255, 210, 0, 0.14) 0%, rgba(255, 210, 0, 0.04) 45%, transparent 72%);
+    }
+    .img-slot.empty .slot-placeholder {
+      display: flex;
+    }
+    .img-slot:not(.empty) .slot-placeholder {
+      display: none;
+    }
+    .player.ready .video-msg {
+      display: none;
+    }
+    .team-more {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 300ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .team-more > div {
+      overflow: hidden;
+      min-height: 0;
+    }
+    .member-card:hover .team-more,
+    .member-card:focus .team-more,
+    .member-card.expanded .team-more {
+      grid-template-rows: 1fr;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lightbox.empty img {
+      display: none;
+    }
+    .lightbox.empty .no-img {
+      display: flex;
+    }
+    .lightbox:not(.empty) .no-img {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface-variant font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-20 bg-surface-container border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <div class="img-slot frameless relative inline-flex items-center justify-center w-9 h-9 rounded-sm overflow-hidden" data-label="nu.png">
+            <img src="nu.png" alt="NU Dasmariñas logo" class="w-full h-full object-contain">
+            <div class="slot-placeholder absolute inset-0 items-center justify-center bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">agriculture</span>
+            </div>
+          </div>
+          <span class="font-headline text-title-lg text-on-surface tracking-tight" data-design-text-token="title-lg">BLIGHTS OUT</span>
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border border-outline-active font-label">
+            <span class="text-label-sm" data-design-text-token="label-sm">NU Dasmariñas Concept Dashboard</span>
+          </span>
+        </div>
+        <nav aria-label="Dashboard sections">
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Dashboard views" class="inline-flex flex-wrap items-center gap-gutter-xs p-gutter-xs rounded-lg md:rounded-full bg-surface-container-low border border-outline-variant">
+              <button type="button" role="tab" id="tab-live" aria-selected="true" aria-controls="live" data-tab="live" tabindex="0" class="tab-btn px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary font-label transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface focus-visible:outline-offset-2">
+                <span class="text-label-lg" data-design-text-token="label-lg">Live Camera Feed</span>
+              </button>
+              <button type="button" role="tab" id="tab-how" aria-selected="false" aria-controls="how" data-tab="how" tabindex="-1" class="tab-btn px-gutter-md py-gutter-sm rounded-full text-on-surface-variant font-label transition-colors duration-state-change ease-state-change hover:text-on-surface hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface focus-visible:outline-offset-2">
+                <span class="text-label-lg" data-design-text-token="label-lg">How It Works</span>
+              </button>
+              <button type="button" role="tab" id="tab-gallery" aria-selected="false" aria-controls="gallery" data-tab="gallery" tabindex="-1" class="tab-btn px-gutter-md py-gutter-sm rounded-full text-on-surface-variant font-label transition-colors duration-state-change ease-state-change hover:text-on-surface hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface focus-visible:outline-offset-2">
+                <span class="text-label-lg" data-design-text-token="label-lg">Gallery</span>
+              </button>
+              <button type="button" role="tab" id="tab-about" aria-selected="false" aria-controls="about" data-tab="about" tabindex="-1" class="tab-btn px-gutter-md py-gutter-sm rounded-full text-on-surface-variant font-label transition-colors duration-state-change ease-state-change hover:text-on-surface hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface focus-visible:outline-offset-2">
+                <span class="text-label-lg" data-design-text-token="label-lg">About Us</span>
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl">
+      <!-- ==================== LIVE CAMERA FEED ==================== -->
+      <section id="live" role="tabpanel" aria-labelledby="tab-live" class="tab-panel">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Video Feed & Scenario Switcher -->
+          <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Live Camera Feed</h1>
+              <span class="font-mono text-mono-sm text-outline" data-design-text-token="mono-sm">16:9 RGB · Field Telemetry Sim</span>
+            </div>
+            <div class="player relative bg-surface-container-low border border-outline-variant rounded-lg overflow-hidden aspect-video">
+              <video id="feed" src="fr1.mp4" controls loop muted autoplay playsinline class="w-full h-full object-contain block"></video>
+              <div class="absolute top-gutter-sm left-gutter-sm z-10 inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-surface-container border border-outline-active pointer-events-none">
+                <span class="w-2 h-2 rounded-full bg-blight" aria-hidden="true"></span>
+                <span class="font-label text-label-sm text-on-surface uppercase" data-design-text-token="label-sm">SIMULATED FEED</span>
+              </div>
+              <div class="video-msg absolute inset-0 flex flex-col items-center justify-center gap-gutter-sm p-gutter-lg text-center pointer-events-none bg-surface-container-low">
+                <span class="material-symbols-outlined text-display-lg text-outline" aria-hidden="true">videocam_off</span>
+                <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Feed Standby</span>
+                <span id="videoMsg" class="font-mono text-mono-md text-outline" data-design-text-token="mono-md">No video found at fr1.mp4</span>
+              </div>
+            </div>
+            <div class="scenarios grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+              <button type="button" data-src="fr1.mp4" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="scenario-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary border border-primary font-label transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface focus-visible:outline-offset-2">
+                <span class="text-label-lg" data-design-text-token="label-lg">Scenario 1: Field Run A</span>
+              </button>
+              <button type="button" data-src="fr2.mp4" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="scenario-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container text-on-surface border border-outline-variant font-label transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface focus-visible:outline-offset-2">
+                <span class="text-label-lg" data-design-text-token="label-lg">Scenario 2: Field Run B</span>
+              </button>
+              <button type="button" data-src="fr3.mp4" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="scenario-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container text-on-surface border border-outline-variant font-label transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface focus-visible:outline-offset-2">
+                <span class="text-label-lg" data-design-text-token="label-lg">Scenario 3: Field Run C</span>
+              </button>
+            </div>
+          </div>
+          <!-- Telemetry Sidebar -->
+          <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md">
+              <header class="flex items-center justify-between pb-gutter-sm mb-gutter-sm border-b border-outline-variant">
+                <h2 class="font-label text-label-sm uppercase text-outline" data-design-text-token="label-sm">System Telemetry</h2>
+                <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">ONLINE</span>
+              </header>
+              <dl class="divide-y divide-outline-variant">
+                <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <dt class="flex items-center gap-gutter-sm text-body-md text-outline" data-design-text-token="body-md">
+                    <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">eco</span>
+                    <span>Target Crop</span>
+                  </dt>
+                  <dd class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Potato</dd>
+                </div>
+                <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <dt class="flex items-center gap-gutter-sm text-body-md text-outline" data-design-text-token="body-md">
+                    <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">memory</span>
+                    <span>AI Model</span>
+                  </dt>
+                  <dd class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">YOLOv11-Nano</dd>
+                </div>
+                <div class="py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <dt class="flex items-center gap-gutter-sm text-body-md text-outline" data-design-text-token="body-md">
+                    <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">straighten</span>
+                    <span>Scan Mode</span>
+                  </dt>
+                  <dd class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Single-Row Pass</dd>
+                </div>
+                <div class="pt-gutter-sm flex items-center justify-between gap-gutter-sm">
+                  <dt class="flex items-center gap-gutter-sm text-body-md text-outline" data-design-text-token="body-md">
+                    <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">precision_manufacturing</span>
+                    <span>Actuator</span>
+                  </dt>
+                  <dd class="font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">2-DOF Targeted Sprayer</dd>
+                </div>
+              </dl>
+            </article>
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md">
+              <header class="pb-gutter-sm mb-gutter-sm border-b border-outline-variant">
+                <h2 class="font-label text-label-sm uppercase text-outline" data-design-text-token="label-sm">Detection Legend</h2>
+              </header>
+              <ul class="flex flex-col gap-gutter-sm">
+                <li class="flex items-center gap-gutter-sm text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  <span class="w-3 h-3 rounded-full bg-healthy shrink-0" aria-hidden="true"></span>
+                  <span>Green: Healthy Foliage</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                  <span class="w-3 h-3 rounded-full bg-severe shrink-0" aria-hidden="true"></span>
+                  <span>Red: Early Blight Spot</span>
+                </li>
+              </ul>
+            </article>
+          </aside>
+        </div>
+      </section>
+      <!-- ==================== HOW IT WORKS ==================== -->
+      <section id="how" role="tabpanel" aria-labelledby="tab-how" class="tab-panel" hidden>
+        <div class="text-center mx-auto mb-gutter-xl flex flex-col items-center gap-gutter-lg">
+          <h1 class="reveal font-headline font-bold text-4xl sm:text-5xl md:text-6xl tracking-tight leading-none text-on-surface text-balance">
+            Every row,<br>
+            <span class="bg-gradient-to-b from-on-surface via-on-surface-variant to-outline bg-clip-text text-transparent">inspected.</span>
+          </h1>
+          <p class="reveal font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+            Our proposed rover travels between potato rows, checks the leaves with an onboard camera and AI model, and sprays fungicide only where Early Blight is found. Each detection is logged for the operator to review.
+          </p>
+          <div class="reveal img-slot frameless how-radial relative w-full max-w-2xl aspect-[16/9] flex items-center justify-center" data-label="Add Exploded.png">
+            <img src="Exploded.png" alt="BLIGHTS OUT rover exploded view">
+            <div class="slot-placeholder flex-col items-center justify-center gap-gutter-sm text-outline">
+              <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">deployed_code</span>
+              <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Exploded.png</span>
+            </div>
+          </div>
+        </div>
+        <!-- 4-Step Workflow Strip -->
+        <ol class="reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md mb-section">
+          <li class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change hover:border-primary">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Step 1</span>
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">arrow_forward</span>
+            </div>
+            <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Traverse Rows</span>
+          </li>
+          <li class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change hover:border-primary">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Step 2</span>
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">arrow_forward</span>
+            </div>
+            <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Detect Early Blight</span>
+          </li>
+          <li class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change hover:border-primary">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Step 3</span>
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">arrow_forward</span>
+            </div>
+            <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Align Nozzle</span>
+          </li>
+          <li class="bg-surface-container border border-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-xs transition-colors duration-state-change ease-state-change hover:border-primary">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">Step 4</span>
+              <span class="material-symbols-outlined text-title-lg text-healthy" aria-hidden="true">check_circle</span>
+            </div>
+            <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Targeted Spray &amp; Log</span>
+          </li>
+        </ol>
+        <div class="reveal text-center max-w-prose mx-auto mb-gutter-xl pt-gutter-md">
+          <h2 class="font-headline font-bold text-3xl sm:text-4xl md:text-5xl tracking-tight text-on-surface mb-gutter-sm text-balance">The parts.</h2>
+          <p class="font-body text-body-lg text-outline text-pretty" data-design-text-token="body-lg">
+            What each part does and how it is connected.
+          </p>
+        </div>
+        <!-- Subsystem Rows -->
+        <div class="divide-y divide-outline-variant border-t border-outline-variant">
+          <!-- BLOCK 1 -->
+          <article class="reveal grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-center py-section">
+            <div class="flex flex-col gap-gutter-md">
+              <div>
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border border-outline-active font-label text-label-sm uppercase" data-design-text-token="label-sm">01 · Vision &amp; Spatial Mapping</span>
+              </div>
+              <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">High-clarity foliage capture and GPS-free field localization.</h2>
+              <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                The onboard pan-tilt RGB camera (mounted on a 2-DOF bracket with MG996R servos) adjusts its angle to capture detailed, close-range frames of potato foliage along each row while feeding visual keypoints into ORB-SLAM3, allowing the rover to map its surroundings and track its exact position between crop rows without relying on GPS signals.
+              </p>
+              <p class="font-body text-body-md text-outline" data-design-text-token="body-md">
+                <strong class="text-on-surface-variant font-label">Includes:</strong> RGB Camera, ORB-SLAM3
+              </p>
+              <ul class="grid grid-cols-3 gap-gutter-md pt-gutter-sm">
+                <li class="border-t-2 border-primary pt-gutter-sm">
+                  <strong class="block font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">RGB</strong>
+                  <span class="block font-body text-label-sm text-outline" data-design-text-token="label-sm">Leaf Imaging</span>
+                </li>
+                <li class="border-t-2 border-primary pt-gutter-sm">
+                  <strong class="block font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">ORB-SLAM3</strong>
+                  <span class="block font-body text-label-sm text-outline" data-design-text-token="label-sm">Visual Mapping</span>
+                </li>
+                <li class="border-t-2 border-primary pt-gutter-sm">
+                  <strong class="block font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">GPS-Free</strong>
+                  <span class="block font-body text-label-sm text-outline" data-design-text-token="label-sm">Row Localization</span>
+                </li>
+              </ul>
+            </div>
+            <div class="img-slot frameless how-radial relative w-full aspect-[4/3] flex items-center justify-center" data-label="Add c1.png">
+              <img src="c1.png" alt="Vision and mapping hardware">
+              <div class="slot-placeholder py-gutter-xl flex-col items-center justify-center gap-gutter-sm text-outline p-gutter-md">
+                <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">add_photo_alternate</span>
+                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">c1.png</span>
+              </div>
+            </div>
+          </article>
+          <!-- BLOCK 2 -->
+          <article class="reveal grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-center py-section">
+            <div class="flex flex-col gap-gutter-md">
+              <div>
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border border-outline-active font-label text-label-sm uppercase" data-design-text-token="label-sm">02 · Edge AI &amp; Dual-Controller Brain</span>
+              </div>
+              <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Real-time Early Blight detection paired with low-level hardware control.</h2>
+              <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                The NVIDIA Jetson Nano acts as the primary edge computer, running YOLOv11-Nano to spot Early Blight lesions on potato leaves in real time while Deep Reinforcement Learning (DRL) guides autonomous path decisions. Once a target is detected, the Jetson Nano sends coordinates to the ESP32 microcontroller to execute stops and actuator commands, and streams logs and imagery to this operator dashboard.
+              </p>
+              <p class="font-body text-body-md text-outline" data-design-text-token="body-md">
+                <strong class="text-on-surface-variant font-label">Includes:</strong> NVIDIA Jetson Nano, YOLOv11-Nano, DRL, ESP32 Microcontroller, AI Software Platform
+              </p>
+              <ul class="grid grid-cols-3 gap-gutter-md pt-gutter-sm">
+                <li class="border-t-2 border-primary pt-gutter-sm">
+                  <strong class="block font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">YOLOv11n</strong>
+                  <span class="block font-body text-label-sm text-outline" data-design-text-token="label-sm">Blight Detection</span>
+                </li>
+                <li class="border-t-2 border-primary pt-gutter-sm">
+                  <strong class="block font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Jetson + ESP32</strong>
+                  <span class="block font-body text-label-sm text-outline" data-design-text-token="label-sm">Dual Compute</span>
+                </li>
+                <li class="border-t-2 border-primary pt-gutter-sm">
+                  <strong class="block font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">DRL</strong>
+                  <span class="block font-body text-label-sm text-outline" data-design-text-token="label-sm">Path Planning</span>
+                </li>
+              </ul>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="img-slot frameless how-radial relative w-full aspect-[4/3] flex items-center justify-center" data-label="Add c2.png">
+                <img src="c2.png" alt="Jetson Nano and ESP32">
+                <div class="slot-placeholder py-gutter-xl flex-col items-center justify-center gap-gutter-sm text-outline p-gutter-md">
+                  <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">add_photo_alternate</span>
+                  <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">c2.png</span>
+                </div>
+              </div>
+              <div class="img-slot frameless how-radial relative w-full aspect-[4/3] flex items-center justify-center" data-label="Add c21.png">
+                <img src="c21.png" alt="Edge AI and dual-controller hardware detail">
+                <div class="slot-placeholder py-gutter-xl flex-col items-center justify-center gap-gutter-sm text-outline p-gutter-md">
+                  <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">add_photo_alternate</span>
+                  <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">c21.png</span>
+                </div>
+              </div>
+            </div>
+          </article>
+          <!-- BLOCK 3 -->
+          <article class="reveal grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-center py-section">
+            <div class="flex flex-col gap-gutter-md">
+              <div>
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border border-outline-active font-label text-label-sm uppercase" data-design-text-token="label-sm">03 · Precision Articulated Spray System</span>
+              </div>
+              <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Targeted spot-treatment that minimizes fungicide waste.</h2>
+              <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                When Early Blight is confirmed, MG996R servos articulate the 2-DOF spraying arm to aim the downward misting nozzle directly at the infected leaf coordinates. A 12V DC diaphragm pump draws solution through a 6mm soft water rubber hose from the 3-liter HDPE tank, which uses internal baffles to keep liquid stable over uneven soil.
+              </p>
+              <p class="font-body text-body-md text-outline" data-design-text-token="body-md">
+                <strong class="text-on-surface-variant font-label">Includes:</strong> 2 DOF Pan-Tilt Bracket Mount Kit, MG996R Pan-Tilt Servos, 12V DC Diaphragm Pump, Downward Misting Nozzle, 3-Liter Baffled HDPE Tank, 6mm Soft Water Rubber Hose
+              </p>
+              <ul class="grid grid-cols-3 gap-gutter-md pt-gutter-sm">
+                <li class="border-t-2 border-primary pt-gutter-sm">
+                  <strong class="block font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">2-DOF</strong>
+                  <span class="block font-body text-label-sm text-outline" data-design-text-token="label-sm">Servo Aiming</span>
+                </li>
+                <li class="border-t-2 border-primary pt-gutter-sm">
+                  <strong class="block font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">3L Baffled</strong>
+                  <span class="block font-body text-label-sm text-outline" data-design-text-token="label-sm">Anti-Slosh Tank</span>
+                </li>
+                <li class="border-t-2 border-primary pt-gutter-sm">
+                  <strong class="block font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Targeted</strong>
+                  <span class="block font-body text-label-sm text-outline" data-design-text-token="label-sm">Fine Mist</span>
+                </li>
+              </ul>
+            </div>
+            <div class="img-slot frameless how-radial relative w-full aspect-[4/3] flex items-center justify-center" data-label="Add c3.png">
+              <img src="c3.png" alt="Spray system">
+              <div class="slot-placeholder py-gutter-xl flex-col items-center justify-center gap-gutter-sm text-outline p-gutter-md">
+                <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">add_photo_alternate</span>
+                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">c3.png</span>
+              </div>
+            </div>
+          </article>
+          <!-- BLOCK 4 -->
+          <article class="reveal grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-center py-section">
+            <div class="flex flex-col gap-gutter-md">
+              <div>
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border border-outline-active font-label text-label-sm uppercase" data-design-text-token="label-sm">04 · Autonomous Mobility &amp; Terrain Stability</span>
+              </div>
+              <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">High-clearance off-road drive built for damp potato furrows.</h2>
+              <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                Four high-torque 12V PG36-555 DC planetary gear motors regulated by a Cytron MDD10A driver power 150mm off-road rubber knobby wheels on a lightweight 6061 aluminum frame for traction across uneven farmland. Built-in motor encoders track travel distance, an MPU6050 IMU monitors chassis tilt, and ultrasonic sensors detect low obstacles to trigger instant emergency stops.
+              </p>
+              <p class="font-body text-body-md text-outline" data-design-text-token="body-md">
+                <strong class="text-on-surface-variant font-label">Includes:</strong> 6061 Aluminum Frame, 150mm Off-Road Rubber Knobby Wheels, 12V PG36-555 DC Gear Planetary Motors, Cytron MDD10A, Ultrasonic Sensors, MPU6050 IMU
+              </p>
+              <ul class="grid grid-cols-3 gap-gutter-md pt-gutter-sm">
+                <li class="border-t-2 border-primary pt-gutter-sm">
+                  <strong class="block font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">4WD Torque</strong>
+                  <span class="block font-body text-label-sm text-outline" data-design-text-token="label-sm">PG36-555 Motors</span>
+                </li>
+                <li class="border-t-2 border-primary pt-gutter-sm">
+                  <strong class="block font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">150mm</strong>
+                  <span class="block font-body text-label-sm text-outline" data-design-text-token="label-sm">Off-Road Clearance</span>
+                </li>
+                <li class="border-t-2 border-primary pt-gutter-sm">
+                  <strong class="block font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">IMU + Sonar</strong>
+                  <span class="block font-body text-label-sm text-outline" data-design-text-token="label-sm">Stability &amp; Safety</span>
+                </li>
+              </ul>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-md">
+              <div class="img-slot frameless how-radial relative w-full aspect-[4/3] flex items-center justify-center" data-label="Add c4.png">
+                <img src="c4.png" alt="Drive system and sensors">
+                <div class="slot-placeholder py-gutter-xl flex-col items-center justify-center gap-gutter-sm text-outline p-gutter-md">
+                  <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">add_photo_alternate</span>
+                  <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">c4.png</span>
+                </div>
+              </div>
+              <div class="img-slot frameless how-radial relative w-full aspect-[4/3] flex items-center justify-center" data-label="Add c41.png">
+                <img src="c41.png" alt="Chassis and wheel assembly">
+                <div class="slot-placeholder py-gutter-xl flex-col items-center justify-center gap-gutter-sm text-outline p-gutter-md">
+                  <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">add_photo_alternate</span>
+                  <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">c41.png</span>
+                </div>
+              </div>
+              <div class="img-slot frameless how-radial relative w-full aspect-[4/3] flex items-center justify-center" data-label="Add c42.png">
+                <img src="c42.png" alt="Planetary gear motor detail">
+                <div class="slot-placeholder py-gutter-xl flex-col items-center justify-center gap-gutter-sm text-outline p-gutter-md">
+                  <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">add_photo_alternate</span>
+                  <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">c42.png</span>
+                </div>
+              </div>
+              <div class="img-slot frameless how-radial relative w-full aspect-[4/3] flex items-center justify-center" data-label="Add c43.png">
+                <img src="c43.png" alt="Motor driver module">
+                <div class="slot-placeholder py-gutter-xl flex-col items-center justify-center gap-gutter-sm text-outline p-gutter-md">
+                  <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">add_photo_alternate</span>
+                  <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">c43.png</span>
+                </div>
+              </div>
+              <div class="img-slot frameless how-radial relative w-full aspect-[4/3] flex items-center justify-center" data-label="Add c44.png">
+                <img src="c44.png" alt="Ultrasonic sensor array">
+                <div class="slot-placeholder py-gutter-xl flex-col items-center justify-center gap-gutter-sm text-outline p-gutter-md">
+                  <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">add_photo_alternate</span>
+                  <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">c44.png</span>
+                </div>
+              </div>
+              <div class="img-slot frameless how-radial relative w-full aspect-[4/3] flex items-center justify-center" data-label="Add c45.png">
+                <img src="c45.png" alt="IMU stability sensor">
+                <div class="slot-placeholder py-gutter-xl flex-col items-center justify-center gap-gutter-sm text-outline p-gutter-md">
+                  <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">add_photo_alternate</span>
+                  <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">c45.png</span>
+                </div>
+              </div>
+            </div>
+          </article>
+          <!-- BLOCK 5 -->
+          <article class="reveal grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-center pt-section">
+            <div class="flex flex-col gap-gutter-md">
+              <div>
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border border-outline-active font-label text-label-sm uppercase" data-design-text-token="label-sm">05 · Dual-Rail Power Architecture</span>
+              </div>
+              <h2 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Isolated high-current motor power and regulated 5V compute rails.</h2>
+              <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                A 12V 20Ah LiFePO4 battery with an integrated Battery Management System supplies sustained high-current power for the drive motors and diaphragm pump, while an XL4015 DC-DC buck converter steps voltage down to a clean, regulated 5V rail to protect the Jetson Nano, ESP32, and MG996R servos.
+              </p>
+              <p class="font-body text-body-md text-outline" data-design-text-token="body-md">
+                <strong class="text-on-surface-variant font-label">Includes:</strong> 12V 20Ah LiFePO4 Battery, XL4015 DC-DC Buck Converter Module
+              </p>
+              <ul class="grid grid-cols-3 gap-gutter-md pt-gutter-sm">
+                <li class="border-t-2 border-primary pt-gutter-sm">
+                  <strong class="block font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">12V 20Ah</strong>
+                  <span class="block font-body text-label-sm text-outline" data-design-text-token="label-sm">LiFePO4 + BMS</span>
+                </li>
+                <li class="border-t-2 border-primary pt-gutter-sm">
+                  <strong class="block font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">5V Regulated</strong>
+                  <span class="block font-body text-label-sm text-outline" data-design-text-token="label-sm">XL4015 Step-Down</span>
+                </li>
+                <li class="border-t-2 border-primary pt-gutter-sm">
+                  <strong class="block font-headline text-title-sm text-on-surface" data-design-text-token="title-sm">Dual-Rail</strong>
+                  <span class="block font-body text-label-sm text-outline" data-design-text-token="label-sm">Load Isolation</span>
+                </li>
+              </ul>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="img-slot frameless how-radial relative w-full aspect-[4/3] flex items-center justify-center" data-label="Add c5.png">
+                <img src="c5.png" alt="Power system">
+                <div class="slot-placeholder py-gutter-xl flex-col items-center justify-center gap-gutter-sm text-outline p-gutter-md">
+                  <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">add_photo_alternate</span>
+                  <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">c5.png</span>
+                </div>
+              </div>
+              <div class="img-slot frameless how-radial relative w-full aspect-[4/3] flex items-center justify-center" data-label="Add c51.png">
+                <img src="c51.png" alt="Voltage regulation module">
+                <div class="slot-placeholder py-gutter-xl flex-col items-center justify-center gap-gutter-sm text-outline p-gutter-md">
+                  <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">add_photo_alternate</span>
+                  <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">c51.png</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <!-- ==================== GALLERY ==================== -->
+      <section id="gallery" role="tabpanel" aria-labelledby="tab-gallery" class="tab-panel" hidden>
+        <div class="text-center max-w-prose mx-auto mb-gutter-lg">
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface mb-gutter-sm text-balance" data-design-text-token="display-lg">Gallery</h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Sample captures showing how the rover&#39;s findings would appear. Dates, rows and confidence scores are mock data.
+          </p>
+          <p class="font-body text-body-md text-outline mt-gutter-sm text-pretty" data-design-text-token="body-md">
+            Note: Sample images and detection metrics shown are illustrative reference samples and mock data, not real field data.
+          </p>
+        </div>
+        <div class="filters flex flex-wrap justify-center gap-gutter-sm mb-gutter-xl">
+          <button type="button" class="filter-btn px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary border border-primary font-label transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface focus-visible:outline-offset-2" data-filter="all" aria-pressed="true">
+            <span class="text-label-lg" data-design-text-token="label-lg">All Captures</span>
+          </button>
+          <button type="button" class="filter-btn px-gutter-md py-gutter-sm rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-label transition-colors duration-state-change ease-state-change hover:border-primary hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface focus-visible:outline-offset-2" data-filter="blight" aria-pressed="false">
+            <span class="text-label-lg" data-design-text-token="label-lg">Early Blight</span>
+          </button>
+          <button type="button" class="filter-btn px-gutter-md py-gutter-sm rounded-full bg-surface-container text-on-surface-variant border border-outline-variant font-label transition-colors duration-state-change ease-state-change hover:border-primary hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface focus-visible:outline-offset-2" data-filter="healthy" aria-pressed="false">
+            <span class="text-label-lg" data-design-text-token="label-lg">Healthy Foliage</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+          <figure class="gallery-item bg-surface-container border border-outline-variant rounded-lg overflow-hidden transition-colors duration-state-change ease-state-change hover:border-primary" data-category="blight" data-citation="Source: Syngenta Canada — Early Blight (Alternaria solani) in Potatoes (Illustrative Sample — Not real field data)">
+            <button type="button" class="thumb img-slot relative block w-full aspect-[4/3] bg-surface-container-low cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface focus-visible:outline-offset-2" data-label="eb1.png">
+              <img src="eb1.png" alt="Capture 1: Early Blight Detected">
+              <div class="slot-placeholder absolute inset-0 flex-col items-center justify-center gap-gutter-xs text-outline">
+                <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">photo_camera</span>
+                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">eb1.png</span>
+              </div>
+              <span class="status-badge absolute top-gutter-sm right-gutter-sm inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-severe text-on-severe font-label text-label-sm" data-design-text-token="label-sm">Early Blight Detected</span>
+            </button>
+            <figcaption class="px-gutter-md py-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-outline tabular-nums" data-design-text-token="mono-sm">Mock data · 2026-11-18 · Row 03</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">91%</span>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item bg-surface-container border border-outline-variant rounded-lg overflow-hidden transition-colors duration-state-change ease-state-change hover:border-primary" data-category="healthy" data-citation="Source: Garden.eco — All You Need to Know About Potato Leaves (Illustrative Sample — Not real field data)">
+            <button type="button" class="thumb img-slot relative block w-full aspect-[4/3] bg-surface-container-low cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface focus-visible:outline-offset-2" data-label="h1.png">
+              <img src="h1.png" alt="Capture 2: Healthy Sample">
+              <div class="slot-placeholder absolute inset-0 flex-col items-center justify-center gap-gutter-xs text-outline">
+                <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">photo_camera</span>
+                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">h1.png</span>
+              </div>
+              <span class="status-badge absolute top-gutter-sm right-gutter-sm inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-healthy text-on-healthy font-label text-label-sm" data-design-text-token="label-sm">Healthy Sample</span>
+            </button>
+            <figcaption class="px-gutter-md py-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-outline tabular-nums" data-design-text-token="mono-sm">Mock data · 2026-11-18 · Row 03</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">96%</span>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item bg-surface-container border border-outline-variant rounded-lg overflow-hidden transition-colors duration-state-change ease-state-change hover:border-primary" data-category="blight" data-citation="Source: Julie Pasche, North Dakota State University (NDSU) Extension (Illustrative Sample — Not real field data)">
+            <button type="button" class="thumb img-slot relative block w-full aspect-[4/3] bg-surface-container-low cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface focus-visible:outline-offset-2" data-label="eb2.png">
+              <img src="eb3.png" alt="Capture 3: Early Blight Detected">
+              <div class="slot-placeholder absolute inset-0 flex-col items-center justify-center gap-gutter-xs text-outline">
+                <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">photo_camera</span>
+                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">eb2.png</span>
+              </div>
+              <span class="status-badge absolute top-gutter-sm right-gutter-sm inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-severe text-on-severe font-label text-label-sm" data-design-text-token="label-sm">Early Blight Detected</span>
+            </button>
+            <figcaption class="px-gutter-md py-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-outline tabular-nums" data-design-text-token="mono-sm">Mock data · 2026-11-19 · Row 05</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">87%</span>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item bg-surface-container border border-outline-variant rounded-lg overflow-hidden transition-colors duration-state-change ease-state-change hover:border-primary" data-category="healthy" data-citation="Source: fotogal via Gardening Know How (Amy Grant) (Illustrative Sample — Not real field data)">
+            <button type="button" class="thumb img-slot relative block w-full aspect-[4/3] bg-surface-container-low cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface focus-visible:outline-offset-2" data-label="h2.png">
+              <img src="h2.png" alt="Capture 4: Healthy Sample">
+              <div class="slot-placeholder absolute inset-0 flex-col items-center justify-center gap-gutter-xs text-outline">
+                <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">photo_camera</span>
+                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">h2.png</span>
+              </div>
+              <span class="status-badge absolute top-gutter-sm right-gutter-sm inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-healthy text-on-healthy font-label text-label-sm" data-design-text-token="label-sm">Healthy Sample</span>
+            </button>
+            <figcaption class="px-gutter-md py-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-outline tabular-nums" data-design-text-token="mono-sm">Mock data · 2026-11-20 · Row 06</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">94%</span>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item bg-surface-container border border-outline-variant rounded-lg overflow-hidden transition-colors duration-state-change ease-state-change hover:border-primary" data-category="blight" data-citation="Source: Howard F. Schwartz, Colorado State University, Bugwood.org (Illustrative Sample — Not real field data)">
+            <button type="button" class="thumb img-slot relative block w-full aspect-[4/3] bg-surface-container-low cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface focus-visible:outline-offset-2" data-label="eb3.png">
+              <img src="eb2.png" alt="Capture 5: Early Blight Detected">
+              <div class="slot-placeholder absolute inset-0 flex-col items-center justify-center gap-gutter-xs text-outline">
+                <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">photo_camera</span>
+                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">eb3.png</span>
+              </div>
+              <span class="status-badge absolute top-gutter-sm right-gutter-sm inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-severe text-on-severe font-label text-label-sm" data-design-text-token="label-sm">Early Blight Detected</span>
+            </button>
+            <figcaption class="px-gutter-md py-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-outline tabular-nums" data-design-text-token="mono-sm">Mock data · 2026-11-21 · Row 08</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">83%</span>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item bg-surface-container border border-outline-variant rounded-lg overflow-hidden transition-colors duration-state-change ease-state-change hover:border-primary" data-category="healthy" data-citation="Source: Bill Hageman, GrowOrganic.com (Illustrative Sample — Not real field data)">
+            <button type="button" class="thumb img-slot relative block w-full aspect-[4/3] bg-surface-container-low cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface focus-visible:outline-offset-2" data-label="h3.png">
+              <img src="h3.png" alt="Capture 6: Healthy Sample">
+              <div class="slot-placeholder absolute inset-0 flex-col items-center justify-center gap-gutter-xs text-outline">
+                <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">photo_camera</span>
+                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">h3.png</span>
+              </div>
+              <span class="status-badge absolute top-gutter-sm right-gutter-sm inline-flex items-center px-gutter-sm py-gutter-xs rounded-sm bg-healthy text-on-healthy font-label text-label-sm" data-design-text-token="label-sm">Healthy Sample</span>
+            </button>
+            <figcaption class="px-gutter-md py-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-outline tabular-nums" data-design-text-token="mono-sm">Mock data · 2026-11-21 · Row 09</span>
+              <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">97%</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <!-- ==================== ABOUT US ==================== -->
+      <section id="about" role="tabpanel" aria-labelledby="tab-about" class="tab-panel" hidden>
+        <div class="text-center max-w-prose mx-auto mb-gutter-xl">
+          <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-surface mb-gutter-sm text-balance" data-design-text-token="display-lg">About Us</h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Meet the team behind the rover. Hover over a card to read more.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md gap-y-section pt-section items-start">
+          <article class="member-card relative bg-surface-container border border-outline-variant rounded-lg p-gutter-lg pt-0 cursor-pointer transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface focus-visible:outline-offset-2" tabindex="0">
+            <div class="img-slot relative w-24 h-24 -mt-12 mb-gutter-md mx-auto rounded-full overflow-hidden bg-surface-container-low border-2 border-primary" data-label="cha.png">
+              <img src="cha.png" alt="Charlene Keith Sarmiento" class="object-cover object-top">
+              <div class="slot-placeholder absolute inset-0 flex-col items-center justify-center gap-gutter-xs text-outline">
+                <span class="material-symbols-outlined text-headline-md text-outline" aria-hidden="true">person</span>
+                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">cha.png</span>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-gutter-sm mb-gutter-md">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">Robotics Coach</span>
+                <span class="material-symbols-outlined text-title-lg text-outline" aria-hidden="true">expand_more</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs" data-design-text-token="headline-md">Charlene Keith Sarmiento</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">NU Dasmariñas SHS Robotics Coach</p>
+              <div class="team-more">
+                <div class="pt-gutter-md mt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+                  <div>
+                    <h3 class="font-label text-label-sm uppercase text-primary mb-gutter-xs" data-design-text-token="label-sm">Bio</h3>
+                    <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Mentors and guides the NU Dasmariñas SHS robotics team through project development.</p>
+                  </div>
+                  <div>
+                    <h3 class="font-label text-label-sm uppercase text-primary mb-gutter-xs" data-design-text-token="label-sm">Email</h3>
+                    <p class="font-mono text-mono-sm text-on-surface-variant break-all" data-design-text-token="mono-sm">cktsarmiento@nu-dasma.edu.ph</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="member-card relative bg-surface-container border border-outline-variant rounded-lg p-gutter-lg pt-0 cursor-pointer transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface focus-visible:outline-offset-2" tabindex="0">
+            <div class="img-slot relative w-24 h-24 -mt-12 mb-gutter-md mx-auto rounded-full overflow-hidden bg-surface-container-low border-2 border-primary" data-label="keira.png">
+              <img src="keira.png" alt="Kathleen Keira Anacay" class="object-cover object-top">
+              <div class="slot-placeholder absolute inset-0 flex-col items-center justify-center gap-gutter-xs text-outline">
+                <span class="material-symbols-outlined text-headline-md text-outline" aria-hidden="true">person</span>
+                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">keira.png</span>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-gutter-sm mb-gutter-md">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">Grade 11 SHS Student</span>
+                <span class="material-symbols-outlined text-title-lg text-outline" aria-hidden="true">expand_more</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs" data-design-text-token="headline-md">Kathleen Keira Anacay</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">11SHS2603 • Project Team</p>
+              <div class="team-more">
+                <div class="pt-gutter-md mt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+                  <div>
+                    <h3 class="font-label text-label-sm uppercase text-primary mb-gutter-xs" data-design-text-token="label-sm">Bio</h3>
+                    <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Contributes to the BLIGHTS OUT concept design, research, and project development.</p>
+                  </div>
+                  <div>
+                    <h3 class="font-label text-label-sm uppercase text-primary mb-gutter-xs" data-design-text-token="label-sm">Email</h3>
+                    <p class="font-mono text-mono-sm text-on-surface-variant break-all" data-design-text-token="mono-sm">anacaykm@shs.nu-dasma.edu.ph</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="member-card relative bg-surface-container border border-outline-variant rounded-lg p-gutter-lg pt-0 cursor-pointer transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface focus-visible:outline-offset-2" tabindex="0">
+            <div class="img-slot relative w-24 h-24 -mt-12 mb-gutter-md mx-auto rounded-full overflow-hidden bg-surface-container-low border-2 border-primary" data-label="ct.png">
+              <img src="ct.png" alt="Christian Thaddeus Guste" class="object-cover object-top">
+              <div class="slot-placeholder absolute inset-0 flex-col items-center justify-center gap-gutter-xs text-outline">
+                <span class="material-symbols-outlined text-headline-md text-outline" aria-hidden="true">person</span>
+                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">ct.png</span>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-gutter-sm mb-gutter-md">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">Grade 11 SHS Student</span>
+                <span class="material-symbols-outlined text-title-lg text-outline" aria-hidden="true">expand_more</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs" data-design-text-token="headline-md">Christian Thaddeus Guste</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">11SHS2603 • Project Team</p>
+              <div class="team-more">
+                <div class="pt-gutter-md mt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+                  <div>
+                    <h3 class="font-label text-label-sm uppercase text-primary mb-gutter-xs" data-design-text-token="label-sm">Bio</h3>
+                    <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Collaborates on the BLIGHTS OUT concept design, documentation, and system planning.</p>
+                  </div>
+                  <div>
+                    <h3 class="font-label text-label-sm uppercase text-primary mb-gutter-xs" data-design-text-token="label-sm">Email</h3>
+                    <p class="font-mono text-mono-sm text-on-surface-variant break-all" data-design-text-token="mono-sm">gustecb@shs.nu-dasma.edu.ph</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="member-card relative bg-surface-container border border-outline-variant rounded-lg p-gutter-lg pt-0 cursor-pointer transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface focus-visible:outline-offset-2" tabindex="0">
+            <div class="img-slot relative w-24 h-24 -mt-12 mb-gutter-md mx-auto rounded-full overflow-hidden bg-surface-container-low border-2 border-primary" data-label="karla.png">
+              <img src="karla.png" alt="Karla Cassandra Prado" class="object-cover object-top">
+              <div class="slot-placeholder absolute inset-0 flex-col items-center justify-center gap-gutter-xs text-outline">
+                <span class="material-symbols-outlined text-headline-md text-outline" aria-hidden="true">person</span>
+                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">karla.png</span>
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between gap-gutter-sm mb-gutter-md">
+                <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">Grade 12 SHS Student</span>
+                <span class="material-symbols-outlined text-title-lg text-outline" aria-hidden="true">expand_more</span>
+              </div>
+              <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs" data-design-text-token="headline-md">Karla Cassandra Prado</h2>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">12STEM2504 • Project Team</p>
+              <div class="team-more">
+                <div class="pt-gutter-md mt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+                  <div>
+                    <h3 class="font-label text-label-sm uppercase text-primary mb-gutter-xs" data-design-text-token="label-sm">Bio</h3>
+                    <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Works on the BLIGHTS OUT concept design, research, and presentation.</p>
+                  </div>
+                  <div>
+                    <h3 class="font-label text-label-sm uppercase text-primary mb-gutter-xs" data-design-text-token="label-sm">Email</h3>
+                    <p class="font-mono text-mono-sm text-on-surface-variant break-all" data-design-text-token="mono-sm">pradoka@shs.nu-dasma.edu.ph</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <footer class="mt-section pt-gutter-lg border-t border-outline-variant text-center">
+          <p class="font-body text-body-md text-outline" data-design-text-token="body-md">
+            National University Dasmariñas SHS • Prepared for the Robotics Competition Exhibit 2026 – Colegio de Muntinlupa
+          </p>
+        </footer>
+      </section>
+    </main>
+  </div>
+  <!-- Lightbox Modal -->
+  <div class="lightbox fixed inset-0 z-50 hidden flex-col items-center justify-center bg-surface p-gutter-md" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button type="button" class="close fixed top-gutter-md right-gutter-md inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary text-on-primary border border-primary transition-colors duration-state-change ease-state-change hover:bg-on-surface hover:border-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface focus-visible:outline-offset-2" aria-label="Close">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+    </button>
+    <button type="button" class="prev fixed left-gutter-md top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary text-on-primary border border-primary transition-colors duration-state-change ease-state-change hover:bg-on-surface hover:border-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface focus-visible:outline-offset-2" aria-label="Previous image">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+    </button>
+    <img id="boxImg" src="data:," alt class="w-[90vw] max-w-6xl max-h-[860px] object-contain" data-stitch-vh="max-h-[860px]===max-h-[84vh]">
+    <div class="no-img flex-col items-center justify-center gap-gutter-sm p-section text-outline">
+      <span class="material-symbols-outlined text-display-lg" aria-hidden="true">image_not_supported</span>
+      <span class="font-mono text-mono-md" data-design-text-token="mono-md">No image added yet</span>
+    </div>
+    <p id="boxText" class="font-mono text-mono-md text-on-surface-variant text-center mt-gutter-md" data-design-text-token="mono-md"></p>
+    <p id="boxCitation" class="font-body text-body-md text-outline text-center mt-gutter-xs" data-design-text-token="body-md"></p>
+    <button type="button" class="next fixed right-gutter-md top-1/2 -translate-y-1/2 inline-flex items-center justify-center w-11 h-11 rounded-full bg-primary text-on-primary border border-primary transition-colors duration-state-change ease-state-change hover:bg-on-surface hover:border-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface focus-visible:outline-offset-2" aria-label="Next image">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+    </button>
+  </div>
+  <script>
+    // Mark empty or broken images so the placeholder shows
+    document.querySelectorAll('.img-slot img').forEach(img => {
+      const markEmpty = () => img.parentElement.classList.add('empty');
+      if (!img.getAttribute('src') || (img.complete && img.naturalWidth === 0)) markEmpty();
+      img.addEventListener('error', markEmpty);
+    });
+    // Fade and slide in on scroll
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+    // ----- Tabs -----
+    const video = document.getElementById('feed');
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    const activeTabClasses = ['bg-primary', 'text-on-primary'];
+    const inactiveTabClasses = ['text-on-surface-variant', 'hover:text-on-surface', 'hover:bg-surface-container-high'];
+    tabButtons.forEach(btn => btn.addEventListener('click', () => {
+      tabButtons.forEach(b => {
+        const isActive = b === btn;
+        b.setAttribute('aria-selected', isActive);
+        b.setAttribute('tabindex', isActive ? '0' : '-1');
+        b.classList.toggle('bg-primary', isActive);
+        b.classList.toggle('text-on-primary', isActive);
+        b.classList.toggle('text-on-surface-variant', !isActive);
+        b.classList.toggle('hover:text-on-surface', !isActive);
+        b.classList.toggle('hover:bg-surface-container-high', !isActive);
+      });
+      tabPanels.forEach(panel => {
+        panel.hidden = panel.id !== btn.dataset.tab;
+      });
+      if (btn.dataset.tab !== 'live') video.pause();
+      else video.play().catch(() => {});
+      window.scrollTo(0, 0);
+    }));
+    // ----- Scenario switcher -----
+    const player = video.parentElement;
+    const videoMsg = document.getElementById('videoMsg');
+    const scenarioButtons = document.querySelectorAll('.scenario-btn');
+    video.addEventListener('loadeddata', () => player.classList.add('ready'));
+    video.addEventListener('canplay', () => player.classList.add('ready'));
+    video.addEventListener('error', () => player.classList.remove('ready'));
+    if (video.readyState >= 2) player.classList.add('ready');
+    scenarioButtons.forEach(btn => btn.addEventListener('click', () => {
+      scenarioButtons.forEach(b => {
+        const isActive = b === btn;
+        b.classList.toggle('bg-primary', isActive);
+        b.classList.toggle('text-on-primary', isActive);
+        b.classList.toggle('border-primary', isActive);
+        b.classList.toggle('bg-surface-container', !isActive);
+        b.classList.toggle('text-on-surface', !isActive);
+        b.classList.toggle('border-outline-variant', !isActive);
+        b.classList.toggle('hover:border-primary', !isActive);
+        b.classList.toggle('hover:bg-surface-container-high', !isActive);
+      });
+      if (video.getAttribute('src') === btn.dataset.src) return;
+      videoMsg.textContent = 'No video found at ' + btn.dataset.src;
+      video.src = btn.dataset.src;
+      video.load();
+      video.play().catch(() => {});
+    }));
+    // ----- Gallery filters -----
+    const items = [...document.querySelectorAll('.gallery-item')];
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    filterButtons.forEach(btn => btn.addEventListener('click', () => {
+      filterButtons.forEach(b => {
+        const isActive = b === btn;
+        b.setAttribute('aria-pressed', isActive);
+        b.classList.toggle('bg-primary', isActive);
+        b.classList.toggle('text-on-primary', isActive);
+        b.classList.toggle('border-primary', isActive);
+        b.classList.toggle('bg-surface-container', !isActive);
+        b.classList.toggle('text-on-surface-variant', !isActive);
+        b.classList.toggle('border-outline-variant', !isActive);
+        b.classList.toggle('hover:border-primary', !isActive);
+        b.classList.toggle('hover:text-on-surface', !isActive);
+      });
+      items.forEach(item => {
+        item.hidden = btn.dataset.filter !== 'all' && item.dataset.category !== btn.dataset.filter;
+      });
+    }));
+    // ----- Team cards mobile tap expand -----
+    document.querySelectorAll('.member-card').forEach(card => {
+      card.addEventListener('click', () => card.classList.toggle('expanded'));
+    });
+    // ----- Lightbox -----
+    const box = document.getElementById('lightbox');
+    const boxImg = document.getElementById('boxImg');
+    const boxText = document.getElementById('boxText');
+    const boxCitation = document.getElementById('boxCitation');
+    let shown = [], current = 0;
+    function show(i) {
+      current = (i + shown.length) % shown.length;
+      const item = shown[current];
+      const img = item.querySelector('img');
+      const empty = item.querySelector('.img-slot').classList.contains('empty');
+      box.classList.toggle('empty', empty);
+      boxImg.src = empty ? 'data:,' : img.src;
+      boxImg.alt = img.alt;
+      const meta = item.querySelector('figcaption span:first-child').textContent;
+      const conf = item.querySelector('figcaption span:last-child').textContent;
+      boxText.textContent = item.querySelector('.status-badge').textContent + ' | ' + meta + ' · Confidence ' + conf + ' (' + (current + 1) + ' / ' + shown.length + ')';
+      boxCitation.textContent = item.dataset.citation || (item.dataset.category === 'blight'
+        ? 'Source: Reference Potato Early Blight Dataset (Illustrative Sample — Not real field data)'
+        : 'Source: Reference Healthy Potato Foliage Dataset (Illustrative Sample — Not real field data)');
+    }
+    function closeBox() {
+      box.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    items.forEach(item => item.querySelector('.thumb').addEventListener('click', () => {
+      shown = items.filter(x => !x.hidden);
+      show(shown.indexOf(item));
+      box.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }));
+    box.querySelector('.prev').addEventListener('click', () => show(current - 1));
+    box.querySelector('.next').addEventListener('click', () => show(current + 1));
+    box.querySelector('.close').addEventListener('click', closeBox);
+    box.addEventListener('click', e => { if (e.target === box) closeBox(); });
+    document.addEventListener('keydown', e => {
+      if (!box.classList.contains('open')) return;
+      if (e.key === 'Escape') closeBox();
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+  </script>
+</body></html>
